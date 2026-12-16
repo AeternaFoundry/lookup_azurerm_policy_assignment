@@ -24,6 +24,13 @@ EOT
     ])
     error_message = "must not be empty or only whitespace"
   }
-  # Note: 1 additional provider-side validator is enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  validation {
+    condition = alltrue([
+      for k, v in var.policy_assignment_lookup : (
+        (can(regex("^(/[^/]+/[^/]+)+$", v.scope_id))) || (can(regex("^(/[^/]+/[^/]+)+$", v.scope_id))) || (can(regex("^(/[^/]+/[^/]+)+$", v.scope_id))) || (can(regex("^(/[^/]+/[^/]+)+$", v.scope_id)))
+      )
+    ])
+    error_message = "any of: must be a valid Azure resource ID; must be a valid Azure resource ID; must be a valid Azure resource ID; must be a valid Azure resource ID"
+  }
 }
 
